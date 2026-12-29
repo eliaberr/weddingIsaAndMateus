@@ -1,20 +1,20 @@
-"use client";
+import IntroSplash from "@/components/home/IntroSplash";
+import WelcomeHero from "@/components/home/WelcomeHero";
+import CountdownSection from "@/components/home/CountdownSection";
+import GreetingSection from "@/components/home/GreetingSection";
+import InformationWeddingSection from "@/components/home/InformationWeddingSection";
+import ConfirmAttendanceSection from "@/components/home/ConfirmAttendanceSection";
 
-import ConfirmAttendance from "./components/components home/confirmAttendance/confirmAttendance";
-import { Countdown } from "./components/components home/countdown/countdown";
-import { Greeting } from "./components/components home/greeting/greeting";
-import InformationWedding from "./components/components home/informationWedding/informationWedding";
-import Loading from "./components/loading/loagin";
-import Welcome from "./components/components home/welcome/welcome";
-
-export default function Home() {
+export default function HomePage() {
   return (
-    <Loading>
-      <Welcome />
-      <Countdown />
-      <Greeting />
-      <InformationWedding />
-      <ConfirmAttendance />
-    </Loading>
+    <IntroSplash>
+      <main>
+        <WelcomeHero />
+        <CountdownSection />
+        <GreetingSection />
+        <InformationWeddingSection />
+        <ConfirmAttendanceSection />
+      </main>
+    </IntroSplash>
   );
 }

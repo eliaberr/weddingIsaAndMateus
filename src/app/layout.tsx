@@ -1,30 +1,29 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Montserrat } from "next/font/google";
+import { Cormorant_Garamond, Montserrat } from "next/font/google";
 import "./globals.css";
-import NavBar from "./components/navBar/navBar";
-import Footer from "./components/footer/footer";
+import NavBar from "@/components/layout/NavBar";
+import Footer from "@/components/layout/Footer";
+import MotionProvider from "@/components/layout/MotionProvider";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-montserrat",
   display: "swap",
 });
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Izabelly e Matheus",
+  title: "Izabelly & Matheus — Nosso Casamento",
   description:
-    "Izabelly e Matheus vão celebrar o casamento em 16 de outubro de 2025. Acompanhe os detalhes e compartilhe esse momento especial conosco.",
+    "Izabelly e Matheus celebram o casamento em 16 de novembro de 2025 no Recanto Sheike, em Itu/SP. Acompanhe os detalhes, confirme sua presença e conheça nossa lista de presentes.",
 };
 
 export default function RootLayout({
@@ -35,12 +34,14 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${montserrat.variable} ${geistSans.variable} ${geistMono.variable}`}
+      className={`${montserrat.variable} ${cormorant.variable}`}
     >
-      <body className="font-sans antialiased">
-        <NavBar />
-        {children}
-        <Footer />
+      <body className="font-sans antialiased bg-[var(--bg-canvas)] text-[var(--ink-primary)] selection:bg-[#E5C5AE]/60 selection:text-[#312D24]">
+        <MotionProvider>
+          <NavBar />
+          {children}
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );
