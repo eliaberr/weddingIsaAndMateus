@@ -28,8 +28,8 @@ export const WEDDING_INFO = {
     pixKey: "Izabellyramosr@gmail.com",
   },
   developer: {
-    name: "Eliabe Rodrigues",
-    url: "https://www.eliaberodrigues.dev/",
+    name: "EL Digital Solution",
+    url: "https://www.eldigitalsolution.com.br/",
   },
 };
 
